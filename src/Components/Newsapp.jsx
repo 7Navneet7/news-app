@@ -6,14 +6,16 @@ import Card from './Card'
 const Newsapp = () => {
   const [search,setSearch]=useState("india");
   const [newsData,setNewsData]=useState(null);
-  const API_KEY="6b3e989938d04691acf20ef0d8a6fee0";
+  const API_KEY="k32uYaNOvxlXNgghfVeYAgGF_DRQehUAgXozfR7LMPWBQsiU";
 
-  const getData=async()=>{
-    const response=await fetch(`https://newsapi.org/v2/everything?q=${search}&apiKey=${API_KEY}`);
-    const jsonData=await response.json();
-    console.log(jsonData.articles);
-    setNewsData(jsonData.articles);
-
+  const getData = async (searchQuery = search) => {
+   
+    const response = await fetch(`https://api.currentsapi.services/v1/search?keywords=${search}&language=en&apiKey=${API_KEY}`);
+    const jsonData = await response.json();
+    
+    
+    console.log(jsonData.news);
+    setNewsData(jsonData.news || []);
   }
 
   useEffect(()=>{
@@ -26,8 +28,9 @@ const Newsapp = () => {
   }  
 
   const userInput=(e)=>{
-    setSearch(e.target.value);
-    getData();
+    const targetCategory = e.target.value;
+    setSearch(targetCategory);
+    getData(targetCategory);
   }  
   return (
     <div>

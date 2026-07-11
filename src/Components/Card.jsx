@@ -9,13 +9,13 @@ const Card = ({data}) => {
   return (
     <div className='cardContainer'>
       {data && data.map((curItem,index)=>{
-        if(!curItem.urlToImage){
+        if(!curItem.image){
             return null;
         }
         else{
             return(
             <div className='card'>
-                <img src={curItem.urlToImage} alt={curItem.title}/>
+                <img src={curItem.image} alt={curItem.title}/>
                 <div className='content'>
                     <a className='title' onClick={()=>readMore(curItem.url)}>
                         {curItem.title}
