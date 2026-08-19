@@ -1,16 +1,35 @@
-# React + Vite
+# 📰 Trendy News – Dynamic Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A lightweight, responsive news platform built with **React.js** and **Vite**, powered by **Currents API**. This application fetches real-time global news headlines, categorizes top stories dynamically, and features live keyword search.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [navneetsingh19171425-5819.vercel.app](https://navneetsingh19171425-5819.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **⚡ Real-Time News Retrieval:** Fetches live global headlines across various topics (Sports, Politics, Entertainment, Health, Technology) via RESTful API integration.
+* **🔍 Dynamic Keyword Search:** Allows users to query specific topics in real time via search bar inputs.
+* **📱 Responsive Layout:** Structured card component grid designed for seamless viewing across desktop and mobile browsers.
+* **🛡️ Defensive Data Handling:** Includes validation logic for missing images or missing payloads to prevent rendering errors.
+* **🚀 Automated CI/CD:** Deployed using Vercel with automatic builds hooked up to main branch pushes.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🛠️ Tech Stack
+
+* **Frontend:** React.js (`useState`, `useEffect`)
+* **Build Tool:** Vite
+* **API Integration:** Currents API
+* **Styling:** CSS3
+
+---
+
+## ⚙️ Project Architecture & Data Flow
+
+```text
+src/
+├── Card.jsx         # Functional component rendering individual news cards
+├── Newspaper.jsx    # Primary state container, handles user input and API fetching
+├── App.jsx          # Root application component
+└── index.css        # Global application styling
